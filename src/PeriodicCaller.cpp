@@ -1,22 +1,6 @@
 #include "periodic_caller/PeriodicCaller.hpp"
-
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <windows.h>
-
-// If the host project already included <windows.h> without NOMINMAX (e.g. via
-// a precompiled header), its min/max macros would break std::min/std::max here.
-#ifdef min
-#undef min
-#endif
-#ifdef max
-#undef max
-#endif
-
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Standard Headers
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -27,6 +11,25 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Windows Headers
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// If the host project already included <windows.h> without NOMINMAX (e.g. via
+// a precompiled header), its min/max macros would break std::min/std::max here.
+#ifdef min
+#undef min
+#endif
+#ifdef max
+#undef max
+#endif
 
 #ifndef CREATE_WAITABLE_TIMER_HIGH_RESOLUTION
 #define CREATE_WAITABLE_TIMER_HIGH_RESOLUTION 0x00000002

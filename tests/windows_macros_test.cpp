@@ -1,7 +1,10 @@
 // Compile-time check: the public header must work in a translation unit that
 // included <windows.h> first WITHOUT NOMINMAX / WIN32_LEAN_AND_MEAN, as host
 // projects and precompiled headers often do (min/max are macros here).
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Windows Headers
 #include <windows.h>
+////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #if defined(_MSC_VER)
 #if !defined(max) || !defined(min)

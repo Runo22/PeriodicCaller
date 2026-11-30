@@ -1,13 +1,5 @@
-#include <periodic_caller/PeriodicCaller.hpp>
-
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <windows.h>
-
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Standard Headers
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -20,6 +12,19 @@
 #include <thread>
 #include <utility>
 #include <vector>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Windows Headers
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// External Headers
+#include <periodic_caller/PeriodicCaller.hpp>
+////////////////////////////////////////////////////////////////////////////////////////////////////
 
 using namespace std::chrono_literals;
 namespace pc = periodic_caller;

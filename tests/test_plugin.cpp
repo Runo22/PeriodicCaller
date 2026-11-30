@@ -1,11 +1,15 @@
 // A minimal "plugin" DLL: registers tasks on the process-wide scheduler that
 // lives in periodic_caller.dll, and removes them in plugin_stop() so that the
 // host can FreeLibrary() it safely.
-#include <periodic_caller/PeriodicCaller.hpp>
-
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Standard Headers
 #include <atomic>
 #include <chrono>
 #include <utility>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// External Headers
+#include <periodic_caller/PeriodicCaller.hpp>
+////////////////////////////////////////////////////////////////////////////////////////////////////
 
 using namespace std::chrono_literals;
 namespace pc = periodic_caller;

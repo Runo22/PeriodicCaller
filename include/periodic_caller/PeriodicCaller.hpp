@@ -25,6 +25,8 @@
 // PeriodicCaller::shared(). Plugins register their tasks through a TaskScope
 // and clear it in their shutdown function, before FreeLibrary. See README.
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Standard Headers
 #include <array>
 #include <bit>
 #include <chrono>
@@ -42,6 +44,7 @@
 #include <utility>
 #include <vector>
 #include <version>
+////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #if !defined(__cpp_lib_move_only_function)
 #error "PeriodicCaller requires C++23 std::move_only_function: VS 2022 17.2+ with /std:c++latest (CMake: cxx_std_23)."

@@ -7,16 +7,8 @@
 // the workload for --seconds and prints per-task lateness, deadline misses and
 // the process CPU usage. Run it on the target PC (not in a VM) for real numbers;
 // a long run (e.g. --seconds 600) shows the rare outliers that cause misses.
-#include <periodic_caller/PeriodicCaller.hpp>
-
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <windows.h>
-
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Standard Headers
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -24,6 +16,19 @@
 #include <string>
 #include <thread>
 #include <vector>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Windows Headers
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// External Headers
+#include <periodic_caller/PeriodicCaller.hpp>
+////////////////////////////////////////////////////////////////////////////////////////////////////
 
 using namespace std::chrono_literals;
 namespace pc = periodic_caller;

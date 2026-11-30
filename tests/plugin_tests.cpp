@@ -1,7 +1,15 @@
 // Loads tests/test_plugin.cpp as a DLL, runs its tasks on the shared scheduler,
 // stops and unloads it while the scheduler keeps running.
-#include <periodic_caller/PeriodicCaller.hpp>
-
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Standard Headers
+#include <atomic>
+#include <bit>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <thread>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// Windows Headers
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -9,13 +17,10 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>
-
-#include <atomic>
-#include <bit>
-#include <chrono>
-#include <cstdio>
-#include <cstdlib>
-#include <thread>
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// External Headers
+#include <periodic_caller/PeriodicCaller.hpp>
+////////////////////////////////////////////////////////////////////////////////////////////////////
 
 using namespace std::chrono_literals;
 namespace pc = periodic_caller;
