@@ -2,7 +2,7 @@
 
 C++23 ile yazılmış, Windows için **hassas ve düşük CPU'lu periyodik görev zamanlayıcı**.
 Birkaç adet frame-kritik görevi (örn. 5 ms ve 60 Hz) belirtilen periyotla, frame kaçırmadan ve
-CPU'yu kilitlemeden çalıştırır. Harici bağımlılık yoktur (yalnızca Win32 + `winmm`).
+CPU'yu kilitlemeden çalıştırır. Harici bağımlılık yoktur (yalnızca Win32 API; ek `.lib` linklenmez).
 
 ## Nasıl çalışır
 
@@ -156,7 +156,7 @@ Visual Studio'da: **File → Open → Folder** ile klasörü açın; `CMakePrese
 CMake kullanmadan mevcut bir `.vcxproj`'a eklemek için:
 1. `src/PeriodicCaller.cpp` dosyasını projeye ekleyin, `include/` klasörünü *Additional Include Directories*'e ekleyin.
 2. *C++ Language Standard* = **Preview - Features from the Latest C++ Working Draft (`/std:c++latest`)**.
-3. `winmm.lib` kod içinden (`#pragma comment`) otomatik linklenir.
+3. Ek bir `.lib` linklemeye gerek yoktur (`winmm.dll` yalnızca eski Windows'ta, çalışma anında yüklenir).
 
 Başka bir CMake projesinde (örn. Qt5 uygulamanız):
 
@@ -164,6 +164,10 @@ Başka bir CMake projesinde (örn. Qt5 uygulamanız):
 add_subdirectory(PeriodicCaller)
 target_link_libraries(my_app PRIVATE periodic_caller::periodic_caller)
 ```
+
+**Header ve `.cpp`'yi kendi projenize (örn. bir util kütüphanesine/DLL'ine) kopyalayarak** kullanacaksanız:
+adım adım CMake ayarları, DLL export/import, unity build/PCH notları ve sık hatalar için
+[docs/INTEGRATION.md](docs/INTEGRATION.md).
 
 ## Birden fazla DLL (plugin) ile kullanım
 

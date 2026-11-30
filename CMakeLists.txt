@@ -34,7 +34,6 @@ target_include_directories(periodic_caller PUBLIC
     $<INSTALL_INTERFACE:include>)
 # std::move_only_function in the public header needs C++23 for consumers too.
 target_compile_features(periodic_caller PUBLIC cxx_std_23)
-target_link_libraries(periodic_caller PRIVATE winmm)
 periodic_caller_configure(periodic_caller)
 
 if(PERIODIC_CALLER_BUILD_EXAMPLES)
@@ -51,7 +50,7 @@ endif()
 
 if(PERIODIC_CALLER_BUILD_TESTS)
     enable_testing()
-    add_executable(periodic_caller_tests tests/tests.cpp)
+    add_executable(periodic_caller_tests tests/tests.cpp tests/windows_macros_test.cpp)
     target_link_libraries(periodic_caller_tests PRIVATE periodic_caller)
     periodic_caller_configure(periodic_caller_tests)
     add_test(NAME periodic_caller_tests COMMAND periodic_caller_tests)

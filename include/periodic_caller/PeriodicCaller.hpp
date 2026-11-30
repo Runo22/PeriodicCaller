@@ -117,9 +117,11 @@ public:
     friend constexpr bool operator==(const Period&, const Period&) = default;
 
 private:
+    // (std::numeric_limits<T>::max)() is parenthesized so that the header still
+    // compiles after a <windows.h> included without NOMINMAX.
     static constexpr std::int64_t checked_mul(std::int64_t a, std::int64_t b) {
-        if (a != 0 && (a > std::numeric_limits<std::int64_t>::max() / (b < 0 ? -b : b) ||
-                       a < std::numeric_limits<std::int64_t>::min() / (b < 0 ? -b : b))) {
+        if (a != 0 && (a > (std::numeric_limits<std::int64_t>::max)() / (b < 0 ? -b : b) ||
+                       a < (std::numeric_limits<std::int64_t>::min)() / (b < 0 ? -b : b))) {
             throw std::invalid_argument("Period: value out of range");
         }
         return a * b;
@@ -133,7 +135,7 @@ private:
         }
         // offset() computes r * num with r < den: keep that product in range.
         const auto mag = _num < 0 ? -_num : _num;
-        if (mag != 0 && _den > std::numeric_limits<std::int64_t>::max() / mag) {
+        if (mag != 0 && _den > (std::numeric_limits<std::int64_t>::max)() / mag) {
             throw std::invalid_argument("Period: value out of range");
         }
     }

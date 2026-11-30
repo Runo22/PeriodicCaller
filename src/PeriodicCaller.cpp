@@ -7,10 +7,15 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>
-#include <timeapi.h>
 
-// Lets the .cpp be dropped into a plain Visual Studio project without extra linker setup.
-#pragma comment(lib, "winmm.lib")
+// If the host project already included <windows.h> without NOMINMAX (e.g. via
+// a precompiled header), its min/max macros would break std::min/std::max here.
+#ifdef min
+#undef min
+#endif
+#ifdef max
+#undef max
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -63,6 +68,23 @@ Fn load_function(const wchar_t* module, const char* name) {
     HMODULE m = GetModuleHandleW(module);
     if (!m) m = LoadLibraryExW(module, nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
     return m ? std::bit_cast<Fn>(GetProcAddress(m, name)) : nullptr;
+}
+
+// timeBeginPeriod/timeEndPeriod are only needed for the pre-1803 fallback.
+// Loaded from winmm.dll at runtime instead of including <timeapi.h>: that pulls
+// in <mmsyscom.h>, which fails to compile in some host projects, and it would
+// also require linking winmm.lib.
+using TimePeriodFn = UINT(WINAPI*)(UINT);
+constexpr UINT timerr_noerror = 0;
+
+bool begin_time_period() {
+    static const auto fn = load_function<TimePeriodFn>(L"winmm.dll", "timeBeginPeriod");
+    return fn && fn(1) == timerr_noerror;
+}
+
+void end_time_period() {
+    static const auto fn = load_function<TimePeriodFn>(L"winmm.dll", "timeEndPeriod");
+    if (fn) fn(1);
 }
 
 HANDLE create_timer(bool high_resolution) {
@@ -487,13 +509,13 @@ struct PeriodicCaller::Impl {
             CloseHandle(probe);
         } else {
             // Pre-1803 Windows: classic timer, made precise via a 1 ms system tick.
-            time_period_raised = timeBeginPeriod(1) == TIMERR_NOERROR;
+            time_period_raised = begin_time_period();
         }
     }
 
     ~Impl() {
         stop();
-        if (time_period_raised) timeEndPeriod(1);
+        if (time_period_raised) end_time_period();
     }
 
     Impl(const Impl&) = delete;

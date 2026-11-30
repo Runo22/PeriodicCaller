@@ -712,6 +712,11 @@ static void test_shared_instance() {
     pc::PeriodicCaller::shutdown_shared();
 }
 
+// tests/windows_macros_test.cpp: the header compiled after <windows.h> without NOMINMAX.
+std::uint64_t windows_macros_smoke();
+
+static void test_header_survives_windows_macros() { CHECK(windows_macros_smoke() > 0); }
+
 int main(int argc, char** argv) {
     struct Test {
         const char* name;
@@ -753,6 +758,7 @@ int main(int argc, char** argv) {
         {"add_remove_stress", test_add_remove_stress},
         {"task_scope", test_task_scope},
         {"shared_instance", test_shared_instance},
+        {"header_survives_windows_macros", test_header_survives_windows_macros},
     };
     const char* filter = argc > 1 ? argv[1] : nullptr;  // Optional: run tests whose name contains it.
     for (const auto& t : tests) {
