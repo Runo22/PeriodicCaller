@@ -12,14 +12,34 @@
       "inherits": "msvc-x64",
       "displayName": "Visual Studio x64 (warnings as errors)",
       "cacheVariables": { "PERIODIC_CALLER_WARNINGS_AS_ERRORS": "ON" }
+    },
+    {
+      "name": "ninja-x64",
+      "displayName": "Ninja + MSVC x64 (run from a Developer Command Prompt / VS)",
+      "description": "cl.exe must be on PATH: x64 Native Tools / Developer prompt, or Visual Studio / VS Code, which set it up from the 'external' architecture below.",
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/build-ninja",
+      "architecture": { "value": "x64", "strategy": "external" },
+      "toolset": { "value": "host=x64", "strategy": "external" },
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "cl" }
+    },
+    {
+      "name": "ninja-x64-ci",
+      "inherits": "ninja-x64",
+      "displayName": "Ninja + MSVC x64 (warnings as errors)",
+      "cacheVariables": { "PERIODIC_CALLER_WARNINGS_AS_ERRORS": "ON" }
     }
   ],
   "buildPresets": [
     { "name": "debug", "configurePreset": "msvc-x64", "configuration": "Debug" },
-    { "name": "release", "configurePreset": "msvc-x64", "configuration": "Release" }
+    { "name": "release", "configurePreset": "msvc-x64", "configuration": "Release" },
+    { "name": "ninja-debug", "configurePreset": "ninja-x64", "configuration": "Debug" },
+    { "name": "ninja-release", "configurePreset": "ninja-x64", "configuration": "Release" }
   ],
   "testPresets": [
     { "name": "debug", "configurePreset": "msvc-x64", "configuration": "Debug", "output": { "outputOnFailure": true } },
-    { "name": "release", "configurePreset": "msvc-x64", "configuration": "Release", "output": { "outputOnFailure": true } }
+    { "name": "release", "configurePreset": "msvc-x64", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "ninja-debug", "configurePreset": "ninja-x64", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "ninja-release", "configurePreset": "ninja-x64", "configuration": "Release", "output": { "outputOnFailure": true } }
   ]
 }

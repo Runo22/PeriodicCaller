@@ -149,6 +149,18 @@ ctest --preset release
 build\Release\periodic_caller_example.exe
 ```
 
+**Ninja ile** (VS generator'ı yerine): `cl.exe`'nin PATH'te olması gerekir, yani komutları
+*x64 Native Tools / Developer Command Prompt*'tan çalıştırın (Visual Studio ve VS Code bunu kendisi ayarlar):
+
+```bat
+cmake --preset ninja-x64
+cmake --build --preset ninja-release
+ctest --preset ninja-release
+```
+
+`msvc-x64` preset'i Visual Studio generator'ı içindir; `-G Ninja` ile kullanılamaz (*"Generator Ninja does not
+support platform specification"*).
+
 Testlerin bir kısmını çalıştırmak için: `build\Release\periodic_caller_tests.exe catch_up` (adında geçen testler).
 
 Visual Studio'da: **File → Open → Folder** ile klasörü açın; `CMakePresets.json` otomatik tanınır.
